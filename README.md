@@ -30,10 +30,10 @@ In earlier labs I deliberately created misconfigurations on AWS (public S3 bucke
 The bucket was publicly readable for about **5 minutes 41 seconds**. Re-enabling Block Public Access ended the exposure even though the public policy was still attached, because the setting overrides it.
 
 Screenshots:
-- `screenshots/01-public-access-block-off.png`
-- `screenshots/02-public-policy-applied.png`
-- `screenshots/03-public-access-block-on.png`
-- `screenshots/04-cloudfront-bucket-policy.png`
+- ![public access block off](screenshots/01-public-access-block-off.png)
+- ![public policy applied](screenshots/02-public-policy-applied.png)
+- ![public access block on](screenshots/03-public-access-block-on.png)
+- ![cloudfront bucket policy](screenshots/04-cloudfront-bucket-policy.png)
 
 ## 2. SSH open to the internet (Nov 11-12)
 
@@ -50,8 +50,8 @@ Screenshots:
 - Key-only login meant the scanner couldn't get in, but the exposure was real.
 
 Screenshots:
-- `screenshots/05-ssh-opened.png`
-- `screenshots/06-ssh-restricted.png`
+- ![ssh opened](screenshots/05-ssh-opened.png)
+- ![ssh restricted](screenshots/06-ssh-restricted.png)
 
 ## 3. Routing break test (Nov 14)
 
@@ -63,8 +63,8 @@ Screenshots:
 I removed the internet route on purpose to prove that routing and security groups are separate layers. SSH and HTTP stopped working even though the security group still allowed them. The logs show the break lasted 42 seconds in this run. Earlier in the day there were similar events during the original setup and the missing subnet-association bug (`AssociateRouteTable`, `DisassociateRouteTable`).
 
 Screenshots:
-- `screenshots/07-route-deleted.png`
-- `screenshots/08-route-restored.png`
+- ![route deleted](screenshots/07-route-deleted.png)
+- ![route restored](screenshots/08-route-restored.png)
 
 ## 4. IAM role denied an action (Nov 17)
 
@@ -72,13 +72,13 @@ The EC2 instance's role (`ec2-s3-upload-role`) is limited to `PutObject` and `Ge
 
 This is what least privilege looks like in the logs. In real environments, a burst of denied calls from one identity is a common detection signal.
 
-Screenshot: `screenshots/09-listbuckets-denied.png`
+![listbuckets denied](screenshots/09-listbuckets-denied.png)
 
 ## 5. MFA finding
 
 Every console event from my IAM user showed `"mfaAuthenticated": "false"`. The root account had MFA, but the user I used for daily work did not. If that user's password leaked, an attacker would get the same access.
 
-**Action:** enable an MFA device for the IAM user. "Enabled on November 21, 2026, 13:25:00 (UTC+00:00). New sessions show `mfaAuthenticated: true`."
+**Action:** I enabled an MFA device for this IAM user on November 21, 2026 (13:25 UTC).
 
 ## 6. What CloudTrail can't show me
 
